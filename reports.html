@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FEMS - Reports</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 14v4" />
+        <path d="M5.2 10.2a7 7 0 1 1 13.6 0" />
+        <path d="M12 14l3-3" />
+      </symbol>
+      <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </symbol>
+      <symbol id="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+        <path d="M10 9H8" />
+      </symbol>
+      <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-1.42 3.42h-.18a1.65 1.65 0 0 0-1.56 1.1 1.65 1.65 0 0 0-.38 1.86 2 2 0 0 1-3.42 1.42l-.06-.06A1.65 1.65 0 0 0 12 21.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-3.42-1.42l.06-.06A1.65 1.65 0 0 0 3 19.4a1.65 1.65 0 0 0-1.86-.38 2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 3 12a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 6 4.6a1.65 1.65 0 0 0 .38-1.86 2 2 0 1 1 3.42 1.42l.06.06A1.65 1.65 0 0 0 12 2.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 3.42 1.42l-.06.06A1.65 1.65 0 0 0 19.4 6c.5 0 1-.2 1.36-.56l.06-.06a2 2 0 1 1 1.42 3.42l-.06.06A1.65 1.65 0 0 0 21.4 12a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-1.42 3.42l-.06-.06A1.65 1.65 0 0 0 19.4 15Z" />
+      </symbol>
+      <symbol id="log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </symbol>
+      <symbol id="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 17c1.38 0 2.5-1.12 2.5-2.5 0-1.5-1-2.5-2-3.5S10 8 10 6c-2 1-3 3-3 5.5 0 1.5.5 2.5 1.5 3Z" />
+        <path d="M12 2c.5 2 2 3.5 3.5 5S18 10 18 13a6 6 0 0 1-12 0c0-3 1.5-5.5 3-7" />
+      </symbol>
+    </svg>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="sidebar__logo">
+            <svg class="icon">
+              <use href="#flame"></use>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar__title">FEMS</div>
+            <div class="sidebar__subtitle">Fire Safety</div>
+          </div>
+        </div>
+        <nav class="sidebar__nav">
+          <ul class="navlist">
+            <li class="navitem">
+              <a href="./index.html">
+                <svg class="icon"><use href="#layout-dashboard"></use></svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./register.html">
+                <svg class="icon"><use href="#plus"></use></svg>
+                Register Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./inspect.html">
+                <svg class="icon"><use href="#gauge"></use></svg>
+                Inspect Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./locations.html">
+                <svg class="icon"><use href="#map-pin"></use></svg>
+                Locations
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./alerts.html">
+                <svg class="icon"><use href="#alert-circle"></use></svg>
+                Alerts &amp; Expiry
+              </a>
+            </li>
+            <li class="navitem">
+              <a class="active" href="./reports.html">
+                <svg class="icon"><use href="#file-text"></use></svg>
+                Reports
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./settings.html">
+                <svg class="icon"><use href="#settings"></use></svg>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar__bottom">
+          <button class="btn outline full" type="button">
+            <svg class="icon"><use href="#log-out"></use></svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="maincol">
+        <main class="main">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div>
+              <h1 class="h1">Reports</h1>
+              <p class="subtext">Generate compliance documentation and audit reports</p>
+            </div>
+            <button class="btn blue" type="button">Generate Report</button>
+          </div>
+
+          <div class="card" style="margin-top:24px">
+            <h2 class="cardtitle">Generate New Report</h2>
+            <form name="report-generator" data-prevent-default>
+              <div class="formgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+                <div>
+                  <label class="label" for="reportType">Report Type</label>
+                  <select id="reportType" name="reportType" required>
+                    <option>Compliance Audit</option>
+                    <option>Inspection Summary</option>
+                    <option>Location Inventory</option>
+                    <option>Expiry Schedule</option>
+                    <option>Custom Report</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="dateFrom">Date From</label>
+                  <input class="input" type="date" id="dateFrom" name="dateFrom" />
+                </div>
+                <div>
+                  <label class="label" for="dateTo">Date To</label>
+                  <input class="input" type="date" id="dateTo" name="dateTo" />
+                </div>
+                <div>
+                  <label class="label" for="location">Location Filter</label>
+                  <select id="location" name="location">
+                    <option>All Locations</option>
+                    <option>Building A</option>
+                    <option>Building B</option>
+                    <option>Building C</option>
+                    <option>Building D</option>
+                    <option>Warehouse</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+                <button class="btn green" type="submit">Generate PDF Report</button>
+                <button class="btn outline" type="submit">Export as CSV</button>
+              </div>
+            </form>
+          </div>
+
+          <div style="margin-top:24px">
+            <h2 style="margin:0 0 12px;font-size:18px;font-weight:800">Recent Reports</h2>
+            <div class="list">
+              <div class="list-row report-row">
+                <div>
+                  <div class="title">Monthly Compliance Report - January 2024</div>
+                  <div class="meta">2024-01-18 • 2.4 MB • <span class="badge info">Compliance</span></div>
+                </div>
+                <div class="list-actions">
+                  <button class="btn blue small" type="button">Download</button>
+                  <button class="btn outline small" type="button">Share</button>
+                  <button class="btn outline small" type="button">Delete</button>
+                </div>
+              </div>
+
+              <div class="list-row report-row">
+                <div>
+                  <div class="title">Quarterly Inspection Summary</div>
+                  <div class="meta">2024-01-15 • 1.8 MB • <span class="badge warning">Inspection</span></div>
+                </div>
+                <div class="list-actions">
+                  <button class="btn blue small" type="button">Download</button>
+                  <button class="btn outline small" type="button">Share</button>
+                  <button class="btn outline small" type="button">Delete</button>
+                </div>
+              </div>
+
+              <div class="list-row report-row">
+                <div>
+                  <div class="title">Building A - Floor Plan Inventory</div>
+                  <div class="meta">2024-01-10 • 890 KB • <span class="badge info">Inventory</span></div>
+                </div>
+                <div class="list-actions">
+                  <button class="btn blue small" type="button">Download</button>
+                  <button class="btn outline small" type="button">Share</button>
+                  <button class="btn outline small" type="button">Delete</button>
+                </div>
+              </div>
+
+              <div class="list-row report-row">
+                <div>
+                  <div class="title">Annual Audit Report - 2023</div>
+                  <div class="meta">2024-01-05 • 3.2 MB • <span class="badge critical">Audit</span></div>
+                </div>
+                <div class="list-actions">
+                  <button class="btn blue small" type="button">Download</button>
+                  <button class="btn outline small" type="button">Share</button>
+                  <button class="btn outline small" type="button">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:24px">
+            <h2 class="cardtitle">Report Templates</h2>
+            <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+              <div class="card compact" style="cursor:pointer">
+                <div style="font-weight:800">OSHA Compliance</div>
+                <div style="margin-top:6px;color:var(--muted-foreground);font-size:12px">Fire safety compliance audit template</div>
+                <button class="btn blue small" type="button" style="width:100%;margin-top:12px">Use Template</button>
+              </div>
+              <div class="card compact" style="cursor:pointer">
+                <div style="font-weight:800">Insurance Audit</div>
+                <div style="margin-top:6px;color:var(--muted-foreground);font-size:12px">Documentation for insurance requirements</div>
+                <button class="btn blue small" type="button" style="width:100%;margin-top:12px">Use Template</button>
+              </div>
+              <div class="card compact" style="cursor:pointer">
+                <div style="font-weight:800">Monthly Snapshot</div>
+                <div style="margin-top:6px;color:var(--muted-foreground);font-size:12px">Quick status overview for management</div>
+                <button class="btn blue small" type="button" style="width:100%;margin-top:12px">Use Template</button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__inner">
+            <div class="footer__top">
+              <div class="footer__brand">
+                <div class="footer__logo">
+                  <svg class="icon">
+                    <use href="#flame"></use>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:14px;font-weight:800">FEMS</div>
+                  <div style="font-size:12px;color:var(--muted-foreground)">Fire Extinguisher Management System</div>
+                </div>
+              </div>
+              <div class="footer__links">
+                <a href="./index.html">Dashboard</a>
+                <a href="./register.html">Register</a>
+                <a href="./inspect.html">Inspect</a>
+                <a href="./locations.html">Locations</a>
+                <a href="./reports.html">Reports</a>
+                <a href="./alerts.html">Alerts</a>
+                <a href="./settings.html">Settings</a>
+              </div>
+            </div>
+            <div class="footer__bottom">
+              <div>© 2026 FEMS. All rights reserved.</div>
+              <div><a href="mailto:support@fems.local">Support</a></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>

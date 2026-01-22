@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FEMS - Register Unit</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 14v4" />
+        <path d="M5.2 10.2a7 7 0 1 1 13.6 0" />
+        <path d="M12 14l3-3" />
+      </symbol>
+      <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </symbol>
+      <symbol id="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+        <path d="M10 9H8" />
+      </symbol>
+      <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-1.42 3.42h-.18a1.65 1.65 0 0 0-1.56 1.1 1.65 1.65 0 0 0-.38 1.86 2 2 0 0 1-3.42 1.42l-.06-.06A1.65 1.65 0 0 0 12 21.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-3.42-1.42l.06-.06A1.65 1.65 0 0 0 3 19.4a1.65 1.65 0 0 0-1.86-.38 2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 3 12a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 6 4.6a1.65 1.65 0 0 0 .38-1.86 2 2 0 1 1 3.42 1.42l.06.06A1.65 1.65 0 0 0 12 2.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 3.42 1.42l-.06.06A1.65 1.65 0 0 0 19.4 6c.5 0 1-.2 1.36-.56l.06-.06a2 2 0 1 1 1.42 3.42l-.06.06A1.65 1.65 0 0 0 21.4 12a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-1.42 3.42l-.06-.06A1.65 1.65 0 0 0 19.4 15Z" />
+      </symbol>
+      <symbol id="log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </symbol>
+      <symbol id="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 17c1.38 0 2.5-1.12 2.5-2.5 0-1.5-1-2.5-2-3.5S10 8 10 6c-2 1-3 3-3 5.5 0 1.5.5 2.5 1.5 3Z" />
+        <path d="M12 2c.5 2 2 3.5 3.5 5S18 10 18 13a6 6 0 0 1-12 0c0-3 1.5-5.5 3-7" />
+      </symbol>
+    </svg>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="sidebar__logo">
+            <svg class="icon">
+              <use href="#flame"></use>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar__title">FEMS</div>
+            <div class="sidebar__subtitle">Fire Safety</div>
+          </div>
+        </div>
+        <nav class="sidebar__nav">
+          <ul class="navlist">
+            <li class="navitem">
+              <a href="./index.html">
+                <svg class="icon"><use href="#layout-dashboard"></use></svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="navitem">
+              <a class="active" href="./register.html">
+                <svg class="icon"><use href="#plus"></use></svg>
+                Register Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./inspect.html">
+                <svg class="icon"><use href="#gauge"></use></svg>
+                Inspect Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./locations.html">
+                <svg class="icon"><use href="#map-pin"></use></svg>
+                Locations
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./alerts.html">
+                <svg class="icon"><use href="#alert-circle"></use></svg>
+                Alerts &amp; Expiry
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./reports.html">
+                <svg class="icon"><use href="#file-text"></use></svg>
+                Reports
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./settings.html">
+                <svg class="icon"><use href="#settings"></use></svg>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar__bottom">
+          <button class="btn outline full" type="button">
+            <svg class="icon"><use href="#log-out"></use></svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="maincol">
+        <main class="main">
+          <div>
+            <h1 class="h1">Register New Unit</h1>
+            <p class="subtext">Add a new fire extinguisher to the system</p>
+          </div>
+
+          <div class="split" style="margin-top:24px">
+            <div class="card">
+              <form name="register-unit" data-prevent-default>
+                <div class="formgrid">
+                  <div>
+                    <label class="label" for="serialNumber">Serial Number</label>
+                    <input class="input" id="serialNumber" name="serialNumber" placeholder="EXT-001" required />
+                  </div>
+
+                  <div>
+                    <label class="label" for="type">Extinguisher Type</label>
+                    <select id="type" name="type" required>
+                      <option>CO2</option>
+                      <option>Water</option>
+                      <option>Powder</option>
+                      <option>Foam</option>
+                      <option>Wet Chemical</option>
+                    </select>
+                  </div>
+
+                  <div style="grid-column:1/-1">
+                    <label class="label" for="location">Location</label>
+                    <input class="input" id="location" name="location" placeholder="Building A - Floor 2" required />
+                  </div>
+
+                  <div>
+                    <label class="label" for="expiryDate">Expiry Date</label>
+                    <input class="input" type="date" id="expiryDate" name="expiryDate" required />
+                  </div>
+
+                  <div>
+                    <label class="label" for="weight">Weight (kg)</label>
+                    <input class="input" type="number" id="weight" name="weight" placeholder="5" />
+                  </div>
+                </div>
+
+                <div style="margin-top:16px">
+                  <button class="btn red" type="submit" style="width:100%">Register Unit &amp; Generate QR Code</button>
+                </div>
+              </form>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="card compact" style="border-color:rgba(105,142,184,.35);background:rgba(105,142,184,.14)">
+                <div style="font-weight:800;color:var(--brand-950)">Auto-Generated QR Code</div>
+                <div style="margin-top:6px;color:var(--brand-600);font-size:14px">
+                  A unique QR code will be generated automatically for each registered extinguisher.
+                  Scan it on the inspection page to instantly load the unit details.
+                </div>
+              </div>
+
+              <div id="qr-preview-wrapper" class="card" style="display:flex;flex-direction:column;gap:14px" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <div>
+                    <div style="font-weight:800;color:var(--brand-950)">QR Code Preview</div>
+                    <div style="margin-top:4px;color:var(--muted-foreground);font-size:12px">Print and attach this label to the physical unit.</div>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn outline small" type="button" data-action="download-qr">Download</button>
+                    <button class="btn outline small" type="button" data-action="print-qr">Print</button>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                  <div style="flex:0 0 auto;border-radius:16px;border:1px solid var(--border);padding:10px;background:var(--background)">
+                    <img id="qr-image" alt="Extinguisher QR code" style="display:block;width:220px;height:220px;object-fit:contain" />
+                  </div>
+
+                  <div style="flex:1;min-width:0;display:grid;gap:8px;font-size:13px">
+                    <div>
+                      <div style="color:var(--muted-foreground);font-size:12px">Unit ID</div>
+                      <div id="qr-meta-id" style="font-weight:800">—</div>
+                    </div>
+                    <div>
+                      <div style="color:var(--muted-foreground);font-size:12px">Location</div>
+                      <div id="qr-meta-location" style="font-weight:700">—</div>
+                    </div>
+                    <div>
+                      <div style="color:var(--muted-foreground);font-size:12px">Expiry Date</div>
+                      <div id="qr-meta-expiry" style="font-weight:700">—</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="notice" style="margin-top:4px;font-size:12px">
+                  For best results, print on adhesive label paper and place the QR code at eye level on the extinguisher.
+                </div>
+              </div>
+
+              <div class="card compact" style="border-color:rgba(58,101,150,.30);background:rgba(58,101,150,.08)">
+                <div style="font-weight:800;color:var(--brand-950)">Database Ready</div>
+                <div style="margin-top:6px;color:var(--brand-600);font-size:14px">
+                  New unit data is stored locally in this browser and can be inspected and reported on immediately.
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__inner">
+            <div class="footer__top">
+              <div class="footer__brand">
+                <div class="footer__logo">
+                  <svg class="icon">
+                    <use href="#flame"></use>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:14px;font-weight:800">FEMS</div>
+                  <div style="font-size:12px;color:var(--muted-foreground)">Fire Extinguisher Management System</div>
+                </div>
+              </div>
+              <div class="footer__links">
+                <a href="./index.html">Dashboard</a>
+                <a href="./register.html">Register</a>
+                <a href="./inspect.html">Inspect</a>
+                <a href="./locations.html">Locations</a>
+                <a href="./reports.html">Reports</a>
+                <a href="./alerts.html">Alerts</a>
+                <a href="./settings.html">Settings</a>
+              </div>
+            </div>
+            <div class="footer__bottom">
+              <div>© 2026 FEMS. All rights reserved.</div>
+              <div><a href="mailto:support@fems.local">Support</a></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>

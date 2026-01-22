@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FEMS - Dashboard</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 14v4" />
+        <path d="M5.2 10.2a7 7 0 1 1 13.6 0" />
+        <path d="M12 14l3-3" />
+      </symbol>
+      <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </symbol>
+      <symbol id="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+        <path d="M10 9H8" />
+      </symbol>
+      <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-1.42 3.42h-.18a1.65 1.65 0 0 0-1.56 1.1 1.65 1.65 0 0 0-.38 1.86 2 2 0 0 1-3.42 1.42l-.06-.06A1.65 1.65 0 0 0 12 21.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-3.42-1.42l.06-.06A1.65 1.65 0 0 0 3 19.4a1.65 1.65 0 0 0-1.86-.38 2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 3 12a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 1.42-3.42l.06.06A1.65 1.65 0 0 0 6 4.6a1.65 1.65 0 0 0 .38-1.86 2 2 0 1 1 3.42 1.42l.06.06A1.65 1.65 0 0 0 12 2.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 3.42 1.42l-.06.06A1.65 1.65 0 0 0 19.4 6c.5 0 1-.2 1.36-.56l.06-.06a2 2 0 1 1 1.42 3.42l-.06.06A1.65 1.65 0 0 0 21.4 12a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-1.42 3.42l-.06-.06A1.65 1.65 0 0 0 19.4 15Z" />
+      </symbol>
+      <symbol id="log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <path d="M16 17l5-5-5-5" />
+        <path d="M21 12H9" />
+      </symbol>
+      <symbol id="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 17c1.38 0 2.5-1.12 2.5-2.5 0-1.5-1-2.5-2-3.5S10 8 10 6c-2 1-3 3-3 5.5 0 1.5.5 2.5 1.5 3Z" />
+        <path d="M12 2c.5 2 2 3.5 3.5 5S18 10 18 13a6 6 0 0 1-12 0c0-3 1.5-5.5 3-7" />
+      </symbol>
+      <symbol id="trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 7h6v6" />
+        <path d="M22 7l-8.5 8.5-5-5L2 17" />
+      </symbol>
+      <symbol id="check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <path d="m9 11 3 3L22 4" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+    </svg>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="sidebar__logo">
+            <svg class="icon">
+              <use href="#flame"></use>
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar__title">FEMS</div>
+            <div class="sidebar__subtitle">Fire Safety</div>
+          </div>
+        </div>
+        <nav class="sidebar__nav">
+          <ul class="navlist">
+            <li class="navitem">
+              <a class="active" href="./index.html">
+                <svg class="icon"><use href="#layout-dashboard"></use></svg>
+                Dashboard
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./register.html">
+                <svg class="icon"><use href="#plus"></use></svg>
+                Register Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./inspect.html">
+                <svg class="icon"><use href="#gauge"></use></svg>
+                Inspect Unit
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./locations.html">
+                <svg class="icon"><use href="#map-pin"></use></svg>
+                Locations
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./alerts.html">
+                <svg class="icon"><use href="#alert-circle"></use></svg>
+                Alerts &amp; Expiry
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./reports.html">
+                <svg class="icon"><use href="#file-text"></use></svg>
+                Reports
+              </a>
+            </li>
+            <li class="navitem">
+              <a href="./settings.html">
+                <svg class="icon"><use href="#settings"></use></svg>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar__bottom">
+          <button class="btn outline full" type="button">
+            <svg class="icon"><use href="#log-out"></use></svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="maincol">
+        <main class="main">
+          <div>
+            <h1 class="h1">Dashboard</h1>
+            <p class="subtext">Fire Extinguisher Management System - Control Room</p>
+          </div>
+
+          <div class="grid kpi">
+            <div class="card">
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi__label">Total Units</div>
+                  <div class="kpi__value">156</div>
+                </div>
+                <div class="kpi-icon blue" aria-hidden="true">
+                  <svg class="icon lg"><use href="#trending-up"></use></svg>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi__label">Ready for Use</div>
+                  <div class="kpi__value">142</div>
+                </div>
+                <div class="kpi-icon green" aria-hidden="true">
+                  <svg class="icon lg"><use href="#check-circle"></use></svg>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi__label">Pending Inspection</div>
+                  <div class="kpi__value">10</div>
+                </div>
+                <div class="kpi-icon yellow" aria-hidden="true">
+                  <svg class="icon lg"><use href="#clock"></use></svg>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi__label">Expired</div>
+                  <div class="kpi__value">4</div>
+                </div>
+                <div class="kpi-icon red" aria-hidden="true">
+                  <svg class="icon lg"><use href="#alert-circle"></use></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-columns:1fr 2fr;gap:24px;margin-top:24px">
+            <div class="card">
+              <h2 class="cardtitle">Status Distribution</h2>
+              <div class="chart-wrap" aria-hidden="true">
+                <svg class="chart-svg" viewBox="0 0 320 240" role="img" aria-label="Status distribution pie chart" preserveAspectRatio="xMidYMid meet">
+                  <g transform="translate(160,120)">
+                    <circle r="72" fill="var(--muted)"></circle>
+                    <path d="M 0 -72 A 72 72 0 1 1 -2.2 -71.97 L 0 0 Z" fill="#3A6596"></path>
+                    <path d="M -2.2 -71.97 A 72 72 0 0 1 15.5 -70.3 L 0 0 Z" fill="#698EB8"></path>
+                    <path d="M 15.5 -70.3 A 72 72 0 0 1 0 -72 L 0 0 Z" fill="#000C29"></path>
+                  </g>
+                  <text x="64" y="120" font-size="12" fill="#3A6596">Ready: 142</text>
+                  <text x="220" y="122" font-size="12" fill="#000C29">Expired: 4</text>
+                  <text x="220" y="140" font-size="12" fill="#698EB8">Pending: 10</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="cardtitle">Extinguishers by Location</h2>
+              <div class="chart-wrap" aria-hidden="true">
+                <svg class="chart-svg" viewBox="0 0 560 260" role="img" aria-label="Extinguishers by location bar chart" preserveAspectRatio="xMidYMid meet">
+                  <g>
+                    <g fill="none" stroke="var(--border)" stroke-width="1">
+                      <line x1="60" y1="190" x2="520" y2="190" />
+                      <line x1="60" y1="156" x2="520" y2="156" stroke-dasharray="3 3" />
+                      <line x1="60" y1="122" x2="520" y2="122" stroke-dasharray="3 3" />
+                      <line x1="60" y1="88" x2="520" y2="88" stroke-dasharray="3 3" />
+                      <line x1="60" y1="54" x2="520" y2="54" stroke-dasharray="3 3" />
+                      <line x1="60" y1="20" x2="520" y2="20" stroke-dasharray="3 3" />
+                    </g>
+
+                    <g fill="var(--muted-foreground)" font-size="11" text-anchor="end">
+                      <text x="54" y="194">0</text>
+                      <text x="54" y="160">10</text>
+                      <text x="54" y="126">20</text>
+                      <text x="54" y="92">30</text>
+                      <text x="54" y="58">40</text>
+                      <text x="54" y="24">50</text>
+                    </g>
+
+                    <g fill="var(--muted-foreground)" font-size="11" text-anchor="middle">
+                      <text x="110" y="222">Building A</text>
+                      <text x="210" y="222">Building B</text>
+                      <text x="310" y="222">Building C</text>
+                      <text x="410" y="222">Building D</text>
+                    </g>
+
+                    <g>
+                      <g>
+                        <rect x="80" y="37" width="16" height="153" rx="4" ry="4" fill="var(--brand-600)" />
+                        <rect x="102" y="180" width="16" height="10" rx="4" ry="4" fill="var(--brand-300)" />
+                        <rect x="124" y="187" width="16" height="3" rx="2" ry="2" fill="var(--brand-950)" />
+                      </g>
+                      <g>
+                        <rect x="180" y="61" width="16" height="129" rx="4" ry="4" fill="var(--brand-600)" />
+                        <rect x="202" y="183" width="16" height="7" rx="3" ry="3" fill="var(--brand-300)" />
+                        <rect x="224" y="187" width="16" height="3" rx="2" ry="2" fill="var(--brand-950)" />
+                      </g>
+                      <g>
+                        <rect x="280" y="71" width="16" height="119" rx="4" ry="4" fill="var(--brand-600)" />
+                        <rect x="302" y="180" width="16" height="10" rx="4" ry="4" fill="var(--brand-300)" />
+                        <rect x="324" y="183" width="16" height="7" rx="3" ry="3" fill="var(--brand-950)" />
+                      </g>
+                      <g>
+                        <rect x="380" y="105" width="16" height="85" rx="4" ry="4" fill="var(--brand-600)" />
+                        <rect x="402" y="190" width="16" height="0" rx="0" ry="0" fill="var(--brand-300)" />
+                        <rect x="424" y="190" width="16" height="0" rx="0" ry="0" fill="var(--brand-950)" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g transform="translate(180,246)" fill="var(--muted-foreground)" font-size="12">
+                    <g>
+                      <rect x="0" y="-9" width="10" height="10" fill="var(--brand-600)" rx="2" ry="2" />
+                      <text x="14" y="0">Ready</text>
+                    </g>
+                    <g transform="translate(90,0)">
+                      <rect x="0" y="-9" width="10" height="10" fill="var(--brand-300)" rx="2" ry="2" />
+                      <text x="14" y="0">Pending</text>
+                    </g>
+                    <g transform="translate(190,0)">
+                      <rect x="0" y="-9" width="10" height="10" fill="var(--brand-950)" rx="2" ry="2" />
+                      <text x="14" y="0">Expired</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:24px">
+            <h2 class="cardtitle">Recent Inspections</h2>
+            <div class="tablewrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Unit ID</th>
+                    <th>Location</th>
+                    <th>Inspector</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="strong">EXT-001</td>
+                    <td>Building A - Floor 2</td>
+                    <td>John Smith</td>
+                    <td>2024-01-18</td>
+                    <td><span class="badge pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong">EXT-012</td>
+                    <td>Building B - Floor 1</td>
+                    <td>Jane Doe</td>
+                    <td>2024-01-17</td>
+                    <td><span class="badge pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong">EXT-045</td>
+                    <td>Building C - Floor 3</td>
+                    <td>John Smith</td>
+                    <td>2024-01-16</td>
+                    <td><span class="badge warn">Needs Service</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong">EXT-089</td>
+                    <td>Building D - Floor 1</td>
+                    <td>Mike Johnson</td>
+                    <td>2024-01-15</td>
+                    <td><span class="badge pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td class="strong">EXT-102</td>
+                    <td>Building A - Floor 1</td>
+                    <td>Jane Doe</td>
+                    <td>2024-01-14</td>
+                    <td><span class="badge pass">Pass</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <div class="footer__inner">
+            <div class="footer__top">
+              <div class="footer__brand">
+                <div class="footer__logo">
+                  <svg class="icon">
+                    <use href="#flame"></use>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:14px;font-weight:800">FEMS</div>
+                  <div style="font-size:12px;color:var(--muted-foreground)">Fire Extinguisher Management System</div>
+                </div>
+              </div>
+              <div class="footer__links">
+                <a href="./index.html">Dashboard</a>
+                <a href="./register.html">Register</a>
+                <a href="./inspect.html">Inspect</a>
+                <a href="./locations.html">Locations</a>
+                <a href="./reports.html">Reports</a>
+                <a href="./alerts.html">Alerts</a>
+                <a href="./settings.html">Settings</a>
+              </div>
+            </div>
+            <div class="footer__bottom">
+              <div>© 2026 FEMS. All rights reserved.</div>
+              <div><a href="mailto:support@fems.local">Support</a></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
